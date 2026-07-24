@@ -30,7 +30,12 @@ cd out && python -m http.server 8130   # http://localhost:8130
 - `/customer/?ta=<code>` customer lens — persona, times, similar areas, surrounding population
 - `/trend/?ta=<code>&biz=<code>` trend lens — quarterly trajectory, growth/volatility, early warning
 
-## Vercel deploy
+## Deployment = GitHub Pages (current)
+- Push to `main` → root `.github/workflows/deploy.yml` builds this `web/` and deploys to GitHub Pages.
+- One-time: repo Settings → Pages → Source = **GitHub Actions**.
+- Live: https://daehyub71.github.io/seoul-trade-insight/ · basePath injected from repo name.
+
+## (Alternative) Vercel deploy
 1. Import the repo into Vercel
 2. Set **Root Directory = `web`** (monorepo layout)
 3. Framework: Next.js (auto-detected). Node 22.x (pinned via `engines`)

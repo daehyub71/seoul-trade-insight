@@ -2,6 +2,8 @@
 
 **한국어** · [English](README.en.md)
 
+🔗 **라이브: https://daehyub71.github.io/seoul-trade-insight/** (GitHub Pages 자동 배포)
+
 서울 상권을 **성장성·경쟁·고객·추이**로 분석해 창업 입지와 마케팅을 돕는 웹 서비스.
 서울 열린데이터광장 상권분석서비스(2021 Q1–2026 Q1) 기반. 추정 매출 데이터의 한계를 화면에 명시하는 것을 원칙으로 한다.
 
@@ -24,7 +26,8 @@ web/public/data/ ETL 산출 아티팩트 (커밋됨 — 배포 시 그대로 사
 ## 개발 · 배포
 - ETL 재생성: `PYTHONUTF8=1 PYTHONPATH=. python -m etl.pipeline` (원본 `base_data/` 필요)
 - 웹: [web/README.md](web/README.md) 참조. 로컬은 **Node 22 + typescript@5**(이 저장소 특이사항).
-- **Vercel 배포**: 저장소 임포트 → **Root Directory = `web`** → Next.js 자동감지, `output: export` 정적 배포.
+- **배포 = GitHub Pages (현재 방식)**: `main`에 push → GitHub Actions(`.github/workflows/deploy.yml`)가 `web/`를 빌드해 자동 배포. Settings → Pages → Source = **GitHub Actions** 1회 지정 필요. basePath는 리포명(`/seoul-trade-insight`) 자동 주입.
+- (대안) Vercel: 저장소 임포트 → Root Directory = `web`. 단 이 프로젝트는 GitHub Pages로 배포 중.
 
 ## 데이터 한계 (원칙)
 추정치·카드기반 · 분기 지연 · 요일×시간 교차표는 원자료에 없어 히트맵은 추정(실측은 주변분포) · 임대료는 조인 가능한 무료 데이터 부재로 미포함. 상세는 `web/public/data/meta.json`.

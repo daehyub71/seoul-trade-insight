@@ -28,7 +28,12 @@ cd out && python -m http.server 8130   # http://localhost:8130
 - `/` 입지 렌즈 — 업종 선택 → 지도(스코어 색상) + 상권 랭킹
 - `/area/?ta=<상권코드>&biz=<업종코드>` 상권 상세 — 스코어 구성·근거 (딥링크)
 
-## Vercel 배포
+## 배포 = GitHub Pages (현재 방식)
+- `main`에 push → 루트 `.github/workflows/deploy.yml`가 이 `web/`를 빌드해 GitHub Pages로 자동 배포.
+- 1회 설정: 저장소 Settings → Pages → Source = **GitHub Actions**.
+- 라이브: https://daehyub71.github.io/seoul-trade-insight/ · basePath는 리포명 자동 주입.
+
+## (대안) Vercel 배포
 1. 저장소를 Vercel에 임포트
 2. **Root Directory = `web`** 로 지정 (모노레포 구조)
 3. Framework: Next.js (자동 감지). Node 22.x (`engines`로 고정됨)
