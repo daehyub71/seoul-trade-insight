@@ -1,4 +1,6 @@
-# seoul-trade-insight web (입지 렌즈 MVP)
+# seoul-trade-insight web
+
+**한국어** · [English](README.en.md)
 
 Next.js(App Router, TS) + MapLibre GL. 정적 export → Vercel/정적 호스팅.
 데이터는 상위 ETL 산출 아티팩트(`web/public/data/*`)를 클라이언트가 fetch.
