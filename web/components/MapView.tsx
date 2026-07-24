@@ -30,14 +30,19 @@ function fillColor(dark: boolean): any {
       0, r[0], 33, r[2], 55, r[3], 70, r[4], 85, r[5], 100, r[6]]];
 }
 
-export default function MapView({ scoreMap, onSelect }: {
+const SEOUL_CENTER: [number, number] = [126.986, 37.55];
+const SEOUL_ZOOM = 10.3;
+
+export default function MapView({ scoreMap, onSelect, fitKey, narrowed }: {
   scoreMap: Record<string, number>; onSelect: (taCd: string) => void;
+  fitKey?: string; narrowed?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
   const ready = useRef(false);
   const scoreRef = useRef(scoreMap);
   scoreRef.current = scoreMap;
+  const gjRef = useRef<any>(null);
   const dark = useTheme() === "dark";
 
   const applyScores = () => {
@@ -47,6 +52,24 @@ export default function MapView({ scoreMap, onSelect }: {
     for (const [ta, sc] of Object.entries(scoreRef.current)) {
       m.setFeatureState({ source: "areas", id: ta }, { score: sc, has: 1 });
     }
+  };
+
+  // 현재 필터에 걸린 상권들로 지도 자동 확대 (구체적 장소 선택 쉽게)
+  const fitToVisible = () => {
+    const m = map.current, gj = gjRef.current;
+    if (!m || !ready.current || !gj) return;
+    if (!narrowed) { m.easeTo({ center: SEOUL_CENTER, zoom: SEOUL_ZOOM, duration: 500 }); return; }
+    const ids = scoreRef.current;
+    let minX = 999, minY = 999, maxX = -999, maxY = -999, found = false;
+    for (const f of gj.features) {
+      const c = f.properties?.center;
+      if (!c || !(f.properties.ta_cd in ids)) continue;
+      found = true;
+      minX = Math.min(minX, c[0]); maxX = Math.max(maxX, c[0]);
+      minY = Math.min(minY, c[1]); maxY = Math.max(maxY, c[1]);
+    }
+    if (found) m.fitBounds([[minX, minY], [maxX, maxY]],
+      { padding: 48, maxZoom: 14.5, duration: 600 });
   };
 
   useEffect(() => {
@@ -61,6 +84,7 @@ export default function MapView({ scoreMap, onSelect }: {
 
     m.on("load", async () => {
       const gj = await fetch(geojsonUrl()).then((r) => r.json());
+      gjRef.current = gj;
       m.addSource("areas", { type: "geojson", data: gj, promoteId: "ta_cd" });
       m.addLayer({
         id: "area-fill", type: "fill", source: "areas",
@@ -75,6 +99,7 @@ export default function MapView({ scoreMap, onSelect }: {
       });
       ready.current = true;
       applyScores();
+      fitToVisible();
 
       m.on("mouseenter", "area-fill", () => { m.getCanvas().style.cursor = "pointer"; });
       m.on("mouseleave", "area-fill", () => { m.getCanvas().style.cursor = ""; popup.remove(); });
@@ -97,6 +122,8 @@ export default function MapView({ scoreMap, onSelect }: {
   }, [dark]);
 
   useEffect(() => { applyScores(); /* eslint-disable-next-line */ }, [scoreMap]);
+  // 필터(업종·자치구·구분) 변경 시에만 지도 자동 확대 (가중치 변경엔 안 움직임)
+  useEffect(() => { fitToVisible(); /* eslint-disable-next-line */ }, [fitKey]);
 
   return <div ref={box} className="maparea" role="application" aria-label="상권 스코어 지도" />;
 }

@@ -110,7 +110,8 @@ export default function LocationPage() {
           <div className="maplabel">
             {data ? `${data.biz_name} · 상권 ${areas.length}개` : "불러오는 중…"}
           </div>
-          <MapView scoreMap={scoreMap} onSelect={openDetail} />
+          <MapView scoreMap={scoreMap} onSelect={openDetail}
+            fitKey={`${biz}|${taType}|${gu}`} narrowed={taType !== "전체" || gu !== "전체"} />
           <div className="legend">
             <div className="mono-label" style={{ color: "var(--ink-2)" }}>종합 스코어</div>
             <div className="legbar" />
