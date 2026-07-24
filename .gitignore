@@ -1,0 +1,29 @@
+# 환경변수 / 비밀키 — 절대 커밋 금지
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.vercel/
+
+# 대용량 원본 데이터 (필요시 조정)
+# base_data/*.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 포터블 Node 22 (로컬 툴체인 — Node 24 비호환 회피)
+.node/
+web/node_modules/
+web/.next/
+web/out/

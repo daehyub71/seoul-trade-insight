@@ -1,0 +1,4 @@
+# 순수 파이썬 stdlib ETL — 이 호스트는 앱 제어 정책이 pandas 네이티브 DLL을 차단함.
+pyshp>=2.3        # 순수 파이썬 SHP 리더
+pyproj>=3.6       # 좌표 재투영 (네이티브 — 차단 시 수동 TM 대체)
+pytest>=8.0
